@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Favoritos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: #021826;
+            background-image: url('https://curbyourneon.com/wp-content/uploads/2021/04/stars-pattern-transparent.png');
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 850px;
+            width: 100%;
+            background-color: #01595A; 
+            border: 4px double #b1c763;
+            outline: 3px solid #01595A;
+            box-shadow: 0 0 0 6px #b1c763;
+            padding: 15px;
+            margin: 10px auto;
+        }
+
+        /* BANNER SUPERIOR */
+        .header-altar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .mini-pic {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 1px solid #b1c763;
+            border-radius: 2px;
+        }
+
+        .header-altar h2 {
+            color: #01595A;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* BOTONES MENÚ */
+        .top-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 150px;
+        }
+
+        .nav-btn {
+            display: block;
+            padding: 6px 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 11px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .btn-inicio { background-color: #f1c40f; color: #d35400; }
+        .btn-favoritos { background-color: #c0392b; color: #ffffff; }
+        .btn-aniversario { background-color: #165b4c; color: #7ebd9b; }
+
+        /* DOS COLUMNAS */
+        .two-columns {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .column {
+            flex: 1;
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 15px;
+            border-radius: 2px;
+        }
+
+        h3 {
+            color: #01595A;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        p, li {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        ul {
+            padding-left: 15px;
+            margin-bottom: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* SECCIÓN CARTA */
+        .carta-section {
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 15px;
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .btn-carta {
+            background-color: #7b241c;
+            color: #0e9594;
+            border: 2px solid #b1c763;
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            margin: 10px 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* OCULTAR CARTA POR DEFECTO */
+        .carta-box {
+            display: none; 
+            background-color: #f5dfbb;
+            border: 1px dashed #b1c763;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: justify;
+            margin-top: 15px;
+        }
+
+        .carta-box h4 {
+            color: #7b241c;
+            text-align: center;
+            margin-top: 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .carta-box p {
+            color: #4a3b2c;
+            font-size: 11.5px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #b1c763;
+            font-size: 10px;
+            margin-top: 15px;
+            padding-top: 5px;
+        }
+
+        /* MODO CELULAR */
+        @media (max-width: 700px) {
+            .header-altar { flex-direction: column; text-align: center; }
+            .title-container { flex-direction: column; gap: 8px; }
+            .top-menu { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .nav-btn { flex: 1; font-size: 10px; padding: 8px 4px; min-width: 85px; }
+            .two-columns { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    
+    <div class="header-altar">
+        <div class="title-container">
+            <!-- Recuerda cambiar por tu link de imagen -->
+            <img class="mini-pic" src="https://i.pinimg.com/736x/f0/01/ea/f001ea96db86f31ff4730b90410fed89.jpg" alt="Icono Altar">
+            <h2>UN ALTAR PARA MI PERSONA FAVORITA</h2>
+        </div>
+        <div class="top-menu">
+            <a href="index.html" class="nav-btn btn-inicio">Inicio</a>
+            <a href="favoritos.html" class="nav-btn btn-favoritos">Favoritos</a>
+            <a href="aniversario.html" class="nav-btn btn-aniversario">Aniversario</a>
+        </div>
+    </div>
+
+    <div class="two-columns">
+        <div class="column">
+            <h3>Top de mis 4 cosas favoritas de ti</h3>
+            <p>Sabes que cada parte tuya y cosa sobre ti van a ser mis favoritas, pero siempre hay algo que pasa por encima de las demás:</p>
+            <ul>
+                <li>Cuando de la nada te pones de cariñoso y dices que me necesitas.</li>
+                <li>Siempre que hacemos el amor y podemos ser nosotros mismos con nuestros gustos.</li>
+                <li>Las veces que me pides que seamos tal ship.</li>
+                <li>Desvelarme contigo mientras jugamos, vemos algo, o simplemente hablando.</li>
+            </ul>
+        </div>
+
+        <div class="column">
+            <h3>Ritmo cardíaco</h3>
+            <p>Canciones que te dedicaré toda la vida:</p>
+            <ul>
+                <li><b>Twilight</b> - Saramalacara, Rojuu</li>
+                <li><b>Entombed</b> - Deftones</li>
+                <li><b>Like you do</b> - Joji</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="carta-section">
+        <h3>Cartita de amor :3</h3>
+        <p style="margin-bottom: 5px;">¡Da clic!</p>
+        <!-- Al dar clic ejecuta la función de abrir/cerrar -->
+        <button class="btn-carta" onclick="toggleCarta()">Abrir carta secreta</button>
+        
+        <div class="carta-box" id="miCarta">
+            <h4>Hola amor de mi vida</h4>
+            <p>
+               Hoy 12 de julio cumplimos un año de estar juntos, desde que nos conocimos y desde que llegaste a mejorar  mi vida, hay mil razones por las que amo estar junto a tí, puede que no demuestre cada una pero eso no significa que no estén ahí. Tengo muchas cosas que decirte pero no todas puedo expresarlas como quisiera, solo me queda decirte te amo y hacer lo posible para pasar cada segundo de mi vida contigo, no he sido el mejor contigo y sé que en algunas ocasiones te defraude o no fui lo que quisiste, realmente antes de conocerte no estuve en las mejores relaciones, no sabía amar como debía ser y aunque cada persona tiene su forma de hacerlo, yo sabía que no lo estaba haciendo de la manera correcta. Contigo aprendí a hacerlo y me has hecho sentir demasiado amado, lograste ser esa persona que por primera vez me hizo sentir seguro y amado, contigo pude experimentar y hacer cosas que nunca imagine hacer, me motivas a seguir adelante y sabes que eres mi razón de todo, mi vida no vale la pena si no estas conmigo, por eso siempre trato de ser el mejor para tí y complacerte en todo lo que me pidas, no porque me sienta obligado sino porque me nace y sé que eso va a hacer que te sientas mucho mejor, me pongo muy mal si sé que estas enojado conmigo o que te hice sentir mal, siento que no soy lo suficientemente bueno para tí. Te amo demasiado, cada que tengo oportunidad de decirte el porque de eso lo hago, y aunque me quede sin palabras me sigo esforzando para que te quede aún más claro y si dudas de algo siempre te voy a aclarar lo posible, amo pasar mi vida contigo, mi tiempo siempre va a estar libre si se trata de tí, puedo dejar todo de lado cuando me lo pidas, sabes que te obedezco en cada cosa que me pidas. El desvelarme se ha convertido en mis cosas favoritas, me la paso muy bien cuando jugamos 99 noches, también ame ver todo euphoria contigo, ya te había dicho que nunca me había animado a verla, pero en cuanto me lo pediste no me podía negar y no me arrepiento, me gusto mucho y no sé si fue solo porque la ví contigo, y ahora que empezamos a ver naruto de verdad me sentí demasiado FELIZ, puedo hablarte tanto de eso y por más que te harte no te queda de otra que verme hablar de eso, al igual que amo verte a tí siempre hablar de las cosas que te gustan o solo cualquier cosa que quieras decirme, a veces no respondo de la mejorar manera y lo siento por eso, no me quiero ver de forma desinteresada, pero como no conozco del tema me quedo en blanco. El verte feliz en serio que me hace feliz a mí, tu felicidad también es la mía, mientras tú estes bien yo lo voy a estar. Me gustas tanto, tanto que en cualquier momento voy a explotar quiero que lo sepas, así que no te asustes si de repente ya no me ves, te amo y espero que con todo esto sepas más sobre mi amor, te amo te amo, deseo pasar mucho más tiempo a tu lado y que nuestro amor crezca mucho más, amarnos cada día más y seguir mejorando juntos, te amoooo mi bebé.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer-text">
+        Hecho con amor para ti de parte de tu novio © 2026
+    </div>
+</div>
+
+<!-- SCRIPT PARA EL EVENTO CLICK -->
+<script>
+    function toggleCarta() {
+        var carta = document.getElementById("miCarta");
+        if (carta.style.display === "block") {
+            carta.style.display = "none";
+        } else {
+            carta.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido Mi Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: #021826;
+            background-image: url('https://curbyourneon.com/wp-content/uploads/2021/04/stars-pattern-transparent.png');
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            max-width: 850px;
+            width: 100%;
+            background-color: #01595A; 
+            border: 4px double #b1c763;
+            outline: 3px solid #01595A;
+            box-shadow: 0 0 0 6px #b1c763;
+            padding: 15px;
+            margin: 10px auto;
+        }
+
+        /* Banner de Naruto y Sasuke */
+        .banner-container {
+            width: 100%;
+            border: 2px solid #b1c763;
+            background-color: #fff;
+            margin-bottom: 15px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner-container img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* DISEÑO FLEXIBLE: Columnas en PC, apiladas en celular */
+        .main-content {
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+        }
+
+        .column {
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 15px;
+            border-radius: 2px;
+        }
+
+        .col-left { flex: 1.2; text-align: center; }
+        .col-center { flex: 2; text-align: center; }
+        .col-right { flex: 1; text-align: center; }
+
+        /* Estilo de las imágenes internas */
+        .profile-pic {
+            width: 100%;
+            max-width: 180px;
+            border: 1px solid #b1c763;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        .gif-center {
+            width: 100%;
+            max-width: 160px;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        /* BOTONES DEL MENÚ (COLORES EXACTOS DE TU FOTO) */
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .nav-btn {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .btn-inicio { 
+            background-color: #f1c40f; 
+            color: #d35400; 
+        }
+        
+        .btn-favoritos { 
+            background-color: #c0392b; 
+            color: #ffffff; 
+        }
+        
+        .btn-aniversario { 
+            background-color: #165b4c; 
+            color: #7ebd9b; 
+        }
+
+        /* Textos */
+        h2, h3 { 
+            color: #01595A; 
+            margin-top: 0; 
+            font-size: 14px; 
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        p { 
+            font-size: 12px; 
+            line-height: 1.6; 
+            color: #333; 
+        }
+        
+        .text-muted {
+            font-size: 11px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .info-list {
+            text-align: left;
+            font-size: 11px;
+            line-height: 2;
+            padding-left: 5px;
+            list-style: none;
+            color: #444;
+            margin-top: 15px;
+        }
+
+        /* PIE DE PÁGINA RECONSTRUIDO */
+        .footer-text {
+            text-align: center;
+            color: #b1c763;
+            font-size: 10px;
+            margin-top: 15px;
+            padding-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 📱 MODO CELULAR AUTOMÁTICO */
+        @media (max-width: 700px) {
+            .main-content {
+                flex-direction: column; 
+            }
+            .column {
+                width: 100%;
+            }
+            .col-right {
+                order: -1; /* Pone el menú arriba para navegar mejor en celular */
+            }
+            .menu-buttons {
+                flex-direction: row; 
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                flex: 1;
+                font-size: 11px;
+                padding: 10px 4px;
+                min-width: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    
+    <!-- BANNER DE ENTRADA -->
+    <div class="banner-container">
+        <!-- Reemplaza el link por tu imagen de Naruto y Sasuke si la tienes guardada en tu PC -->
+        <img src="https://i.pinimg.com/1200x/5e/d0/36/5ed036b1b4b27d36682571d4000db4ed.jpg" alt="Banner Naruto y Sasuke">
+    </div>
+
+    <!-- TRES COLUMNAS PRINCIPALES -->
+    <div class="main-content">
+        
+        <!-- COLUMNA 1: INFOS -->
+        <div class="column col-left">
+            <h2>♥ US ♥</h2>
+            <!-- Coloca aquí tu foto real con tu novio -->
+            <img class="profile-pic" src="https://i.pinimg.com/736x/25/51/db/2551dbabd8a0522c8bf6d5b535753d08.jpg" alt="Foto de Nosotros">
+            <ul class="info-list">
+                <li><b>Jugador 1:</b> Zayd</li>
+                <li><b>Jugador 2:</b> Harryk</li>
+                <li><b>Desde:</b> 12 de Julio 2025</li>
+                <li><b>Misión:</b> Estar mucho más tiempo.</li>
+            </ul>
+        </div>
+
+        <!-- COLUMNA 2: BIENVENIDA -->
+        <div class="column col-center">
+            <h2>BIENVENIDO, MI AMOR</h2>
+            <p>Quise hacer este pequeño sitio para demostrar un poco de mi amor por ti, me siento tan feliz de poder haber dedicado un año de mi vida a tu lado aún con las dificultades que hemos tenido, mi amor por ti nunca dejó de existir.</p>
+            
+            <!-- Coloca aquí tu GIF animado o foto del gato burrito -->
+            <img class="gif-center" src="https://i.pinimg.com/originals/07/f6/4d/07f64dd82f0bcc2fe71d68187c2c98bf.gif" alt="Gatito Burrito">
+            
+            <p class="text-muted">¡Navega por el menú de la derecha!</p>
+        </div>
+
+        <!-- COLUMNA 3: BOTONES -->
+        <div class="column col-right">
+            <h3>MENÚ</h3>
+            <div class="menu-buttons">
+                <a href="index.html" class="nav-btn btn-inicio">Inicio</a>
+                <a href="favoritos.html" class="nav-btn btn-favoritos">Mis Favoritos</a>
+                <a href="aniversario.html" class="nav-btn btn-aniversario">Nuestro Aniversario</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TEXTO INFERIOR EXACTO -->
+    <div class="footer-text">
+        Hecho con amor para ti de parte de tu novio © 2026
+    </div>
+</div>
+
+</body>
+</html>

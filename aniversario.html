@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LVL 1: CARGAR PARTIDA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; }
+        
+        body {
+            background-color: #021826;
+            background-image: url('https://curbyourneon.com/wp-content/uploads/2021/04/stars-pattern-transparent.png');
+            font-family: 'Montserrat', sans-serif;
+            margin: 0; 
+            padding: 15px; 
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ◽✨ DESTELLOS PLATEADOS ✨◽ */
+        .brillo-plateado {
+            position: fixed;
+            color: #e2e8f0;
+            text-shadow: 0 0 8px #ffffff, 0 0 15px #cbd5e1;
+            animation: parpadeoMagico 2.5s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .estela-1 { top: 15%; left: 4%; font-size: 16px; animation-delay: 0s; }
+        .estela-2 { top: 70%; left: 3%; font-size: 12px; animation-delay: 0.5s; }
+        .estela-3 { top: 22%; right: 4%; font-size: 14px; animation-delay: 1s; }
+        .estela-4 { bottom: 25%; right: 3%; font-size: 18px; animation-delay: 1.5s; }
+
+        @keyframes parpadeoMagico {
+            0%, 100% { opacity: 0.3; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .wrapper { 
+            max-width: 450px; 
+            width: 100%; 
+            background-color: #01595A; 
+            border: 4px double #b1c763;
+            outline: 3px solid #01595A;
+            box-shadow: 0 0 0 6px #b1c763;
+            padding: 20px; 
+            margin: 10px;
+        }
+
+        /* MENÚ SUPERIOR */
+        .top-menu-box {
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 8px;
+            margin-bottom: 20px;
+        }
+
+        .nav-menu-mini { 
+            display: flex; 
+            gap: 8px; 
+            width: 100%; 
+        }
+
+        .nav-item { 
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 4px; 
+            text-decoration: none !important; 
+            font-weight: bold; 
+            text-align: center;
+            border: 1px solid #b1c763;
+            font-size: 11px; 
+        }  
+
+        /* =========================================================
+           👇 CAMBIA AQUÍ EL FONDO Y COLOR DE LETRA DE LOS BOTONES 👇
+           ========================================================= */
+        .boton-inicio { 
+            background-color: #E3D473; /* Color de fondo */
+            color: #D72E2E;            /* Color de la fuente/letra */
+        }  
+        .boton-favoritos { 
+            background-color: #D72E2E; /* Color de fondo */
+            color: #000F08;            /* Color de la fuente/letra */
+        }  
+        .boton-aniversario { 
+            background-color: #0E5047; /* Color de fondo */
+            border-color: #b1c763; 
+            color: #22153C;            /* Color de la fuente/letra */
+        }
+        /* ========================================================= */
+
+        /* TÍTULO EN BLANCO Y NEGRO */
+        .main-title-box {
+            background-color: #ffffff;
+            border: 2px solid #b1c763;
+            padding: 15px 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fuente-arcade { 
+            font-family: 'Press Start 2P', monospace; 
+            line-height: 1.6;
+        }
+
+        /* PANTALLA ARCADE NEGRA RECONSTRUIDA */
+        .arcade-screen {
+            background-color: #000F08 !important;
+            border: 3px double #b1c763 !important;
+            outline: 2px solid #000F08 !important;
+            box-shadow: 0 0 0 3px #b1c763 !important;
+            padding: 20px 15px !important;
+            color: #ffffff !important;
+            text-align: center !important;
+            display: block !important;
+        }
+
+        /* SUBTÍTULOS EN NARANJA */
+        .arcade-title {
+            color: #ff7e33 !important;
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* CAJA INTERNA DEL TEXTO PUNTEADA */
+        .memory-card-box {
+            border: 2px dashed #b1c763 !important;
+            background-color: transparent !important;
+            padding: 15px;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .memory-layout {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .memory-label {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #ffffff;
+            line-height: 1.5;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .memory-text {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+
+        /* CONTADOR */
+        .counter-text {
+            font-size: 8px;
+            text-align: left;
+            margin-bottom: 6px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        /* BARRA DE CARGA NARANJA */
+        .progress-bar-container {
+            width: 100%;
+            height: 16px;
+            background-color: #000F08;
+            border: 2px solid #b1c763;
+            margin-bottom: 30px;
+            padding: 2px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #ff7e33;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* BOTONES DE ACCIÓN COMPLETO */
+        .btn-arcade {
+            background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+            color: #1e293b;
+            border: 2px solid #475569;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #475569;
+            margin: 10px auto;
+            display: inline-block;
+        }
+
+        .btn-arcade:active {
+            transform: translateY(4px);
+            box-shadow: 0 0px 0 #475569;
+        }
+
+        /* GRID DEL NIVEL 2 */
+        .items-grid {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .item-slot-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .item-slot {
+            width: 65px;
+            height: 65px;
+            background-color: #05140c;
+            border: 2px solid #b1c763;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            cursor: pointer;
+        }
+        
+        .item-slot.active {
+            background-color: #1e293b;
+            box-shadow: 0 0 10px rgba(177, 199, 99, 0.5);
+        }
+
+        .item-name {
+            font-size: 10px;
+            color: #cbd5e1;
+        }
+
+        /* NIVEL 3 DE LA BATALLA */
+        .boss-life-bar {
+            width: 100%;
+            height: 14px;
+            background-color: #222;
+            border: 2px solid #ffffff;
+            margin: 10px 0 20px 0;
+            padding: 1px;
+        }
+        .boss-life-fill {
+            height: 100%;
+            background-color: #d15682;
+            width: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .combat-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            font-size: 11px;
+            color: #ffffff;
+            margin-top: 10px;
+            border-top: 1px dashed #333;
+            padding-top: 10px;
+        }
+
+        .stats-end-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            font-size: 9px;
+            text-align: left;
+            display: inline-block;
+            width: 100%;
+        }
+        .stats-end-list li { margin-bottom: 12px; color: #cbd5e1; }
+        .stats-end-list span { color: #b1c763; float: right; }
+
+        @media (max-width: 600px) {
+            .nav-item { font-size: 10px; padding: 6px 2px; }
+            .memory-label { font-size: 8px; min-width: 75px; }
+            .memory-text { font-size: 11px; }
+            .item-slot { width: 55px; height: 55px; font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="brillo-plateado estela-1">✶</div>
+<div class="brillo-plateado estela-2">✶</div>
+<div class="brillo-plateado estela-3">✶</div>
+<div class="brillo-plateado estela-4">✶</div>
+
+<div class="wrapper">
+    
+    <!-- MENÚ SUPERIOR -->
+    <div class="top-menu-box">
+        <div class="nav-menu-mini">
+            <a href="index.html" class="nav-item boton-inicio"> Inicio</a>
+            <a href="favoritos.html" class="nav-item boton-favoritos"> Favoritos</a>
+            <a href="aniversario.html" class="nav-item boton-aniversario"> Aniversario</a>
+        </div>
+    </div>
+    
+    <!-- TÍTULO DINÁMICO -->
+    <div class="main-title-box">
+        <div id="pantallaTitulo" class="fuente-arcade" style="color: #000F08; font-size: 9px;">
+            🎮 LVL 1: CARGAR PARTIDA 🎮
+        </div>
+    </div>
+    
+    <!-- PANTALLA ARCADE NEGRA -->
+    <div class="arcade-screen">
+        
+        <div id="seccionSubtitulo" class="fuente-arcade arcade-title">DATOS GUARDADOS</div>
+        
+        <!-- CUADRO CON TEXTOS EXACTOS -->
+        <div id="cajaContenido" class="memory-card-box">
+            <div style="text-align: center; width: 100%; font-size: 12px; line-height: 1.6; color: #cbd5e1;">
+                <p>¡Bienvenido, Harryk! </p>
+                <p>Tenemos guardados nuestros primeros 365 días. Carga los archivos para poder desbloquear el siguiente nivel.</p>
+            </div>
+        </div>
+        
+        <!-- INDICADORES DE NIVEL 1 -->
+        <div id="contadorContenedor">
+            <div id="textoContador" class="fuente-arcade counter-text">MEMORIAS CARGADAS: 0 / 3</div>
+            <div class="progress-bar-container">
+                <div id="barraProgreso" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- BOTÓN PRINCIPAL -->
+        <div id="contenedorBoton">
+            <button class="btn-arcade" onclick="gestionarNivel1()">* Cargar Datos Guardados *</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    let pasoN1 = 0;
+    let itemsN2 = { corazon: false, estrella: false, pastel: false };
+    let hpBoss = 100;
+
+    const recuerdosN1 = [
+        { label: "💾<br>Archivo 1 - El Inicio:", text: "La vez que iniciamos nuestro noviazgo formal, recuerdo cada detalle del video que hiciste con la propuesta, me sentí tan feliz y no me arrepiento de haber dicho si. " },
+        { label: "💾<br>Archivo 2 - La cita:", text: "Nuestra primera cita donde fuimos a comer sushi, nunca voy a olvidar que me odiaste por no tocar la puerta. " },
+        { label: "💾<br>Archivo 3 - El Presente:", text: "365 días después, confirmo que eres mi compañero de equipo favorito en todo el universo. No hay nadie más con quien quisiera jugar. " }
+    ];
+
+    function gestionarNivel1() {
+        pasoN1++;
+        if (pasoN1 <= 3) {
+            document.getElementById("textoContador").innerText = `MEMORIAS CARGADAS: ${pasoN1} / 3`;
+            document.getElementById("barraProgreso").style.width = (pasoN1 * 33.3) + "%";
+            
+            document.getElementById("cajaContenido").innerHTML = `
+                <div class="memory-layout">
+                    <div class="memory-label">${recuerdosN1[pasoN1-1].label}</div>
+                    <div class="memory-text">${recuerdosN1[pasoN1-1].text}</div>
+                </div>
+            `;
+            
+            if(pasoN1 === 3) {
+                document.getElementById("contenedorBoton").innerHTML = `<button class="btn-arcade" style="background-color: #d15682; color: #fff; border-color: #8c3253;" onclick="completarNivel1()">DESBLOQUEAR NIVEL 2 ➔</button>`;
+            }
+        }
+    }
+
+    function completarNivel1() {
+        document.getElementById("pantallaTitulo").innerHTML = `⚡ LVL 2: NUESTROS ITEMS ⚡`;
+        document.getElementById("seccionSubtitulo").innerText = "NUESTROS ITEMS";
+        document.getElementById("contadorContenedor").style.display = "none";
+        irAlNivel2("¡Reclama tus power-ups para desbloquear la batalla final!");
+    }
+
+    function irAlNivel2(mensajeSuperior) {
+        let count = Object.values(itemsN2).filter(Boolean).length;
+        
+        let htmlGrid = `
+            <div style="width:100%;">
+                <p style="font-size:11px; text-align:center; color:#cbd5e1; margin-bottom:15px;">${mensajeSuperior}</p>
+                <div class="items-grid">
+                    <div class="item-slot-wrapper">
+                        <div class="item-slot ${itemsN2.corazon ? 'active' : ''}" onclick="clickItem('corazon')">❤️</div>
+                        <div class="item-name">Abrazos</div>
+                    </div>
+                    <div class="item-slot-wrapper">
+                        <div class="item-slot ${itemsN2.estrella ? 'active' : ''}" onclick="clickItem('estrella')">⭐</div>
+                        <div class="item-name">Tiempo</div>
+                    </div>
+                    <div class="item-slot-wrapper">
+                        <div class="item-slot ${itemsN2.pastel ? 'active' : ''}" onclick="clickItem('pastel')">🧁</div>
+                        <div class="item-name">Risas</div>
+                    </div>
+                </div>
+                <div id="descripcionItem" style="font-size:11px; margin-top:15px; text-align:left; color:#ff7e33; min-height:40px;">
+                    Selecciona un objeto de tu inventario para equiparlo en la relación.
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("cajaContenido").innerHTML = htmlGrid;
+        
+        if (count === 3) {
+            document.getElementById("contenedorBoton").innerHTML = `<button class="btn-arcade" style="background: #01595A; color:#ffffff; border-color:#b1c763;" onclick="irAlNivel3()">ENFRENTAR JEFE FINAL ➔</button>`;
+        } else {
+            document.getElementById("contenedorBoton").innerHTML = "";
+        }
+    }
+
+    function clickItem(tipo) {
+        itemsN2[tipo] = true;
+        irAlNivel2(""); 
+        
+        let msg = "";
+        if (tipo === 'corazon') msg = "<b>❤️ Item Abrazos Infinitos:</b> Restaura el 100% de energía de ambos tras un mal día. El efecto dura hasta volver a vernos.";
+        if (tipo === 'estrella') msg = "<b>⭐ Item Tiempo ilimitado:</b> Habilidad pasiva. Nos multiplica el tiempo cada vez más para poder seguir juntos.";
+        if (tipo === 'pastel') msg = "<b>🧁 Item Risas Cooperativas:</b> Multiplica el score de felicidad cada vez que hablamos o jugamos cualquier cosa.";
+        
+        document.getElementById("descripcionItem").innerHTML = msg;
+    }
+
+    function irAlNivel3() {
+        document.getElementById("pantallaTitulo").innerHTML = `⚔️ LVL 3: BOSS FIGHT ⚔️`;
+        document.getElementById("seccionSubtitulo").innerText = "BOSS: LA RUTINA";
+        
+        document.getElementById("cajaContenido").innerHTML = `
+            <div style="width:100%; text-align:center;">
+                <div style="font-size: 30px; margin-bottom: 5px;">⏳</div>
+                <div class="boss-life-bar"><div id="barraJefe" class="boss-life-fill"></div></div>
+                <div id="hpTexto" class="fuente-arcade" style="font-size:9px; color:#ffffff; margin-bottom:10px;">BOSS HP: 100/100</div>
+                <p style="font-size:11px; color:#cbd5e1;">¡El Jefe Final se interpone entre nuestra relacón perfecta! Prepárate.</p>
+                <div id="consolaCombate" class="combat-layout" style="display:none;">
+                    <span id="txtAtaque" style="color:#e3f2b6; text-align:left;"></span>
+                    <span id="txtDano" style="color:#d15682; text-align:right; font-weight:bold;"></span>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById("contenedorBoton").innerHTML = `<button class="btn-arcade" style="background-color:#d15682; color:white; border-color:white;" onclick="ataqueAmor()">⚔️ ATACAR CON AMOR ⚔️</button>`;
+    }
+
+    function ataqueAmor() {
+        hpBoss -= 30;
+        if (hpBoss < 0) hpBoss = 0;
+        
+        document.getElementById("barraJefe").style.width = hpBoss + "%";
+        document.getElementById("hpTexto").innerText = `BOSS HP: ${hpBoss}/100`;
+        
+        const ataques = [
+            { txt: "¡Usaste Beso Sorpresa!", dmg: "¡La Rutina pierde 30 HP! 💥" },
+            { txt: "¡100 Días En 99 Noches!", dmg: "¡La Rutina pierde 30 HP! 💥" },
+            { txt: "¡Desplegaste Abrazo Suave!", dmg: "¡La Rutina pierde 30 HP! 💥" }
+        ];
+        
+        let act = ataques[Math.floor(Math.random() * ataques.length)];
+        
+        let consola = document.getElementById("consolaCombate");
+        consola.style.display = "flex";
+        document.getElementById("txtAtaque").innerText = act.txt;
+        document.getElementById("txtDano").innerText = act.dmg;
+        
+        if (hpBoss === 0) {
+            document.getElementById("cajaContenido").querySelector("div").innerHTML = `
+                <div style="font-size: 30px; margin-bottom: 5px;">💀</div>
+                <div class="boss-life-bar"><div class="boss-life-fill" style="width:0%;"></div></div>
+                <div class="fuente-arcade" style="font-size:9px; color:#d15682; margin-bottom:10px;">BOSS HP: 0/100</div>
+                <p style="font-size:11px; color:#e3f2b6; font-weight:bold;">¡JEFE DERROTADO!</p>
+                <p style="font-size:11px; color:#cbd5e1;">🎉 Has vencido los obstáculos de este primer año.</p>
+            `;
+            document.getElementById("contenedorBoton").innerHTML = `<button class="btn-arcade" style="background:#e3f2b6;" onclick="finalEspectacular()">VER RESULTADOS ➔</button>`;
+        }
+    }
+
+    function finalEspectacular() {
+        document.getElementById("pantallaTitulo").innerHTML = `🏆 GAME COMPLETED! 🏆`;
+        document.getElementById("seccionSubtitulo").style.display = "none";
+        
+        document.getElementById("cajaContenido").innerHTML = `
+            <div style="width:100%; text-align:center;">
+                <div class="fuente-arcade" style="color: #ffc2db; font-size: 11px; margin-bottom: 15px;">✨ STAGE CLEAR! ✨</div>
+                <p style="font-size: 9px; font-family:'Press Start 2P'; margin-bottom:15px;">PLAYER 1 & PLAYER 2 WIN!</p>
+                <ul class="fuente-arcade stats-end-list">
+                    <li>DÍAS JUNTOS: <span>365 / 365</span></li>
+                    <li>RISA Y JUEGOS: <span>MAX SCORE</span></li>
+                    <li>ABRAZOS DADOS: <span>999999+</span></li>
+                    <li>AMOR TOTAL: <span>INFINITY %</span></li>
+                </ul>
+            </div>
+        `;
+        
+        document.getElementById("contenedorBoton").innerHTML = `<button id="btnFinalArcade" class="btn-arcade" style="background-color:#d15682; color:white; border-color:white; font-family:'Press Start 2P'; font-size:9px;" onclick="mostrarMensajeOculto()">INSERT COIN / START</button>
+        <div id="mensajeGamer" class="fuente-arcade" style="display:none; margin-top:20px; border-top:2px dashed #b1c763; padding-top:15px; font-size:9px; text-align:center;">
+            <p style="color: #e3f2b6; font-size: 11px; margin-bottom: 10px;">¡FELIZ ANIVERSARIO! ♾️</p>
+            <p style="line-height:1.5; color:#ffffff;">Gracias por ser mi mejor compañero de equipo en este mundo. ¿Listo para iniciar el NIVEL 2 de esta aventura a mi lado?</p>
+            <p style="margin-top:15px; color:#cbd5e1; font-size:7px; opacity:0.7;">GAME OVER? NO.<br>CONTINUE: 9... 8... 7...</p>
+        </div>`;
+    }
+
+    function mostrarMensajeOculto() {
+        document.getElementById("mensajeGamer").style.display = "block";
+        let btn = document.getElementById("btnFinalArcade");
+        btn.innerText = "PLAYER 2 READY";
+        btn.style.backgroundColor = "#63b1c7";
+        btn.style.boxShadow = "none";
+    }
+</script>
+
+</body>
+</html>
